@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="960" viewBox="0 0 1560 960">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b7f"/>
+    </marker>
+  </defs>
+
+  <style>
+    .zone   { fill: #ffffff; stroke: #9db8d6; stroke-width: 1.5; }
+    .sub    { fill: #f7f9fc; stroke: #c0cad6; stroke-width: 1.4; stroke-dasharray: 6 5; }
+    .node   { fill: #ffffff; stroke: #b8c4d2; stroke-width: 1.5; }
+    .bastion{ stroke: #2f7d5b; }
+    .peer   { fill: #fffdf5; stroke: #b8860b; stroke-width: 1.6; }
+    .ztitle { font: 700 17px Arial, Helvetica, sans-serif; fill: #1f4468; letter-spacing: .5px; }
+    .zcidr  { font: 14px "DejaVu Sans Mono", monospace; fill: #7c8899; }
+    .ztitle-sub { font: 400 14px Arial, Helvetica, sans-serif; fill: #6b7787; }
+    .subtitle { font: 600 14px Arial, Helvetica, sans-serif; fill: #4a5768; }
+    .subcidr { font: 13px "DejaVu Sans Mono", monospace; fill: #8b97a7; }
+    .name   { font: 700 18px Arial, Helvetica, sans-serif; fill: #1a2333; }
+    .nameb  { font: 700 18px Arial, Helvetica, sans-serif; fill: #1f5c43; }
+    .ip     { font: 14px "DejaVu Sans Mono", monospace; fill: #46536a; }
+    .note   { font: 13px Arial, Helvetica, sans-serif; fill: #7a8595; }
+    .peert  { font: 700 15px Arial, Helvetica, sans-serif; fill: #7a5b00; letter-spacing: .4px; }
+    .peern  { font: 12px "DejaVu Sans Mono", monospace; fill: #8a7442; }
+    .lbl    { font: 13px "DejaVu Sans Mono", monospace; fill: #46536a; }
+    .lbls   { font: 13px Arial, Helvetica, sans-serif; fill: #46536a; }
+    .flow   { stroke: #5c6b7f; stroke-width: 2; fill: none; marker-end: url(#arw); }
+    .flowd  { stroke: #5c6b7f; stroke-width: 2; fill: none; stroke-dasharray: 7 5; marker-end: url(#arw); }
+    .plain  { stroke: #8a97a8; stroke-width: 1.6; fill: none; }
+  </style>
+
+  <!-- internet gateway, above VPC A -->
+  <rect class="node" x="286" y="16" width="270" height="74" rx="6"/>
+  <text class="name" x="302" y="42">Internet gateway</text>
+  <text class="ip" x="302" y="64">ewb-igw-a</text>
+
+  <!-- VPC A -->
+  <rect class="zone" x="90" y="130" width="640" height="560" rx="10"/>
+  <text class="ztitle" x="114" y="160">VPC A</text>
+  <text class="zcidr" x="184" y="160">ewb-vpc-a · 10.10.0.0/16</text>
+
+  <!-- public subnet -->
+  <rect class="sub" x="126" y="186" width="568" height="200" rx="7"/>
+  <text class="subtitle" x="146" y="212">Public subnet</text>
+  <text class="subcidr" x="262" y="212">ewb-a-public</text>
+  <text class="subcidr" x="604" y="368">10.10.1.0/24</text>
+
+  <rect class="node bastion" x="226" y="240" width="366" height="112" rx="6"/>
+  <text class="nameb" x="246" y="272">ewb-bastion</text>
+  <text class="ip" x="246" y="296">10.10.1.10 + public IPv4</text>
+  <text class="note" x="246" y="320">SSH 22 from my public IP /32</text>
+
+  <!-- private subnet -->
+  <rect class="sub" x="126" y="436" width="568" height="200" rx="7"/>
+  <text class="subtitle" x="146" y="462">Private subnet</text>
+  <text class="subcidr" x="266" y="462">ewb-a-private</text>
+  <text class="subcidr" x="604" y="618">10.10.2.0/24</text>
+
+  <rect class="node" x="226" y="490" width="366" height="112" rx="6"/>
+  <text class="name" x="246" y="522">ewb-app-a</text>
+  <text class="ip" x="246" y="546">10.10.2.10</text>
+  <text class="note" x="246" y="570">no public IPv4 · no internet route</text>
+
+  <!-- VPC B -->
+  <rect class="zone" x="980" y="360" width="490" height="420" rx="10"/>
+  <text class="ztitle" x="1004" y="390">VPC B</text>
+  <text class="zcidr" x="1074" y="390">ewb-vpc-b · 10.20.0.0/16</text>
+  <text class="ztitle-sub" x="1004" y="412">no internet gateway</text>
+
+  <rect class="sub" x="1014" y="436" width="422" height="280" rx="7"/>
+  <text class="subtitle" x="1034" y="462">Private subnet</text>
+  <text class="subcidr" x="1152" y="462">ewb-b-private</text>
+  <text class="subcidr" x="1290" y="692">10.20.1.0/24</text>
+
+  <rect class="node" x="1074" y="510" width="302" height="112" rx="6"/>
+  <text class="name" x="1094" y="542">ewb-app-b</text>
+  <text class="ip" x="1094" y="566">10.20.1.10</text>
+  <text class="note" x="1094" y="590">no public IPv4</text>
+
+  <!-- peering -->
+  <rect class="peer" x="742" y="512" width="226" height="88" rx="6"/>
+  <text class="peert" x="760" y="540">VPC PEERING</text>
+  <text class="peern" x="760" y="564">ewb-a-b-peer</text>
+  <text class="peern" x="760" y="584">pcx-… · Active</text>
+
+  <!-- laptop -->
+  <rect class="node" x="126" y="862" width="240" height="74" rx="6"/>
+  <text class="name" x="144" y="890">My laptop</text>
+  <text class="note" x="144" y="912">ewb-lab.pem · ~/.ssh/config</text>
+  <text class="note" x="144" y="929">ProxyJump ewb-bastion</text>
+
+  <!-- connections -->
+  <path class="flow" d="M 122 899 L 60 899 L 60 53 L 282 53"/>
+  <text class="lbls" x="16" y="480">SSH 22</text>
+
+  <path class="flow" d="M 430 90 L 430 236"/>
+
+  <path class="flow" d="M 592 558 L 738 558"/>
+  <text class="lbl" x="596" y="546">10.20.0.0/16</text>
+
+  <path class="flow" d="M 972 558 L 1070 558"/>
+
+</svg>
+</body>
+</html>
